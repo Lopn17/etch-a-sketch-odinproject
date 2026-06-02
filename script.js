@@ -32,11 +32,29 @@ function loadBoard(num) {
             });
         });
 
-        // Yellow button
-        const btnYellow = document.getElementById('yellow-btn');
-        btnYellow.addEventListener('click', () => {
+        // Gradient button
+        const btnGrad = document.getElementById('gradient-btn');
+        div.dataset.count = 0;
+        btnGrad.addEventListener('click', () => {
+            
             div.addEventListener('mouseenter', () => {
-                div.style.backgroundColor = 'yellow';
+                if (div.dataset.count == 0) {
+                    div.style.backgroundColor = '#dbdbdb';
+                } else if (div.dataset.count == 1) {
+                    div.style.backgroundColor = '#b8b8b8';
+                } else if (div.dataset.count == 2) {
+                    div.style.backgroundColor = '#898989';
+                } else if (div.dataset.count == 3) {
+                    div.style.backgroundColor = '#444444';
+                } else if (div.dataset.count == 4) {
+                    div.style.backgroundColor = '#0A0A0A';
+                } else{
+                    div.style.backgroundColor = 'black';
+                }
+                if (div.dataset.count < 6) {
+                    div.dataset.count++;
+                }
+                console.log(div.dataset.count)
             });
         });
 
