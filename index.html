@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Etch a sketch - Odin project</title>
+    <style>
+        body {
+            background-color: aliceblue;
+        }
+
+        .board {
+            display: flex;
+            justify-content: center;
+            justify-self: center;
+            align-self: center;
+            align-items: center;
+            flex-direction: column;
+            background-color: aqua;
+            margin-top: 30px;
+            width: auto;
+            padding: 30px;
+            border-radius: 50px;
+            box-shadow: inset 5px 5px 30px -10px #000000;
+        }
+
+        .container {
+            height: 400px;
+            width: 600px;
+            border: 2px solid black;
+            display: flex;
+            background-color: white;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .tools {
+            display: flex;
+            width: 100%;
+            justify-content: space-evenly;
+        }
+
+        .tool-btn {
+            width: 70px;
+            height: 70px;
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid black;
+            font-weight: bold;
+            background-color: yellow;
+            box-shadow: 3px 3px 5px #000000;
+
+        }
+
+        .tool-btn:active {
+            box-shadow: inset 3px 3px 10px -1px #000000;
+        }
+
+        .custom {
+            flex-direction: column;
+            border-radius: 5px;
+        }
+
+        .rainbow {
+            text-shadow: 0 0 5px yellow;
+            animation: rainbow 4s linear infinite;
+        }
+
+        @keyframes rainbow {
+            0% {
+                background-color: rgb(255, 0, 0);
+            }
+
+            20% {
+                background-color: rgb(255, 127, 0);
+            }
+
+            40% {
+                background-color: rgb(255, 255, 0);
+            }
+
+            55% {
+                background-color: rgb(0, 255, 0);
+            }
+
+            65% {
+                background-color: rgb(0, 179, 255);
+            }
+
+            75% {
+                background-color: rgb(204, 132, 255);
+            }
+
+            95% {
+                background-color: rgb(179, 0, 255)
+            }
+
+            100% {
+                background-color: rgb(255, 0, 0);
+            }
+        }
+
+        .resize {
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .resize input {
+            padding: 8px;
+            width: 100px;
+            border: 2px solid black;
+            border-radius: 5px;
+        }
+
+        .resize button {
+            margin-top: 5px;
+            background-color: yellow;
+            width: 80px;
+            border-radius: 10px;
+            padding: 3px;
+        }
+
+        .resize button:hover {
+            background-color: rgb(240, 240, 0);
+        }
+
+        .resize button:active {
+            box-shadow: inset 1px 1px 5px -1px #000000;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="board">
+
+        <h1>Etch a Sketch</h1>
+        <div class="container" id="container">
+
+        </div>
+        <div class="tools">
+            <div class="tool-btn" id="black-btn">Black</div>
+            <div class="tool-btn" id="yellow-btn">Yellow</div>
+            <div class="tool-btn rainbow" id="rainbow-btn">Rainbow</div>
+            <div class="tool-btn custom" id="custom-btn">
+                Custom
+                <input type="color" id="custom-input">
+            </div>
+            <div class="tool-btn" id="erase-btn">Erase</div>
+            <div class="tool-btn" id="reset-btn">Reset</div>
+        </div>
+        <div class="resize" id="resize">
+            <input type="text" id="resize-inp" placeholder="Set size: 1-100">
+            <button id="resize-btn">Resize</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
